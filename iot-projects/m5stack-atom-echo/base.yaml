@@ -18,10 +18,10 @@ esp32:
     type: esp-idf
 
 esphome:
-  name: ${devicename}
   name_add_mac_suffix: false
+  name: ${devicename}
   friendly_name: ${friendly_name}
-  min_version: 2025.5.0
+  area: ${device_area}
   on_boot:
     - priority: 600
       then:
@@ -43,6 +43,20 @@ captive_portal:
 
 http_request:
   id: http_req
+
+time:
+  - platform: sntp
+    id: ntp_time
+    timezone: ${timezone}
+    servers:
+      - 0.pool.ntp.org
+      - 1.pool.ntp.org
+      - 2.pool.ntp.org
+    on_time_sync:
+      then:
+        - logger.log:
+            format: "Time Synchronized"
+            level: INFO
 
 i2s_audio:
   - id: i2s_audio_bus
