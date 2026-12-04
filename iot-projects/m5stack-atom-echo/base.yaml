@@ -4,6 +4,8 @@ substitutions:
   timezone: UTC
   log_level: INFO
   sample_rate: 16000
+  latitude: 33.0142765°
+  longitude: -97.025589°
   # Micro wake word model
   wakeword_model: ok_nabu
   wakeword_id: ok_nabu
@@ -222,7 +224,7 @@ light:
     default_transition_length: 0s
     chipset: SK6812
     num_leds: 1
-    rgb_order: grb
+    channel_colors: GRB
     effects:
       - pulse:
           name: "Slow Pulse"
