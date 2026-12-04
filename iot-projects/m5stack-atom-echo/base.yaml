@@ -54,6 +54,19 @@ i2s_audio:
     i2s_lrclk_pin: GPIO33
     i2s_bclk_pin: GPIO19
 
+micro_wake_word:
+  on_wake_word_detected:
+    - voice_assistant.start:
+        wake_word: !lambda return wake_word;
+  vad:
+  models:
+    - model: ${wakeword_model}
+      id: ${wakeword_id}
+    - model: hey_mycroft
+      id: hey_mycroft
+    - model: hey_jarvis
+      id: hey_jarvis
+
 microphone:
   - platform: i2s_audio
     id: echo_microphone
@@ -383,15 +396,3 @@ select:
             - delay: 500ms
             - micro_wake_word.start:
 
-micro_wake_word:
-  on_wake_word_detected:
-    - voice_assistant.start:
-        wake_word: !lambda return wake_word;
-  vad:
-  models:
-    - model: ${wakeword_model}
-      id: ${wakeword_id}
-    - model: hey_mycroft
-      id: hey_mycroft
-    - model: hey_jarvis
-      id: hey_jarvis
