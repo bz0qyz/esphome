@@ -4,8 +4,6 @@ substitutions:
   timezone: UTC
   log_level: INFO
   sample_rate: 16000
-  latitude: 33.0142765°
-  longitude: -97.025589°
   # Micro wake word model
   wakeword_model: ok_nabu
   wakeword_id: ok_nabu
